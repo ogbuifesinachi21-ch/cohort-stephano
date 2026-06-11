@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="../output.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body class="bg-white">
+    <nav class="flex justify-between items-center px-6 bg-white shadow py-4">
+        <h1 class="text-lg font-bold text-blue-400">TaskFlow</h1>
+        <div class="flex items-center gap-4">
+            <button class="font-bold">🌙</button>
+        </div>
+    </nav>
+    <div class="relative">
+        <div">
+            <img src="../html/a_clean_professional_and_inspiring_hero_background_image_for_a_productivity.png" alt="">
+    </div>
+    </div>
+    <div class="bg-white/90 p-8 rounded-xl w-[90%] max-w-3xl shadow-xl absolute top-80 left-80">
+        <h2 class=" text-4xl font-bold text-center mb-6">What's on your mind today?</h2>
+
+        <div class="">
+            <form action="" class="flex gap-4">
+                <input type="text" placeholder="Add new task..."
+                    class=" taskInput placeholder:p-3 w-full h-12 bg-white rounded-md">
+
+                <button type="button"
+                    class="addBtn bg-blue-400 hover:bg-blue-500 text-white px-8 rounded-lg font-semibold">Add</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="flex justify-between p-4">
+        <div>
+            <h2 class="text-5xl font-bold">Daily Tasks</h2>
+            <p class="text-gray-500 mt-2">Stay focused,stay productive.</p>
+        </div>
+        <div class="flex items-center gap-3">
+            <span class="text-blue-500 font-semibold">Progress</span>
+            <div class="w-40 h-3 bg-gray-200 rounded-full">
+                <div class="bg-blue-400 h-3 rounded-full w-0">
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr class="bg-gray-300 my-1">
+    <!-- task container -->
+    <div class=" todoContena border-3 border-gray-500 flex items-center justify-between p-4 mt-3 px-4">
+        <div class="flex items-center gap-4">
+            <input type="checkbox">
+            <p>Review quarterly financial project</p>
+        </div>
+        
+            <button class=" px-3 py-1"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-trash2-icon lucide-trash-2">
+                    <path d="M10 11v6" />
+                    <path d="M14 11v6" />
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                    <path d="M3 6h18" />
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                </svg></button>
+        
+    </div>
+    <!-- footer -->
+    <footer class="bg-white mt-10 border-t">
+        <div class="max-w-7xl mx-auto px-6 py-6 flex justify-between">
+            <p>© 2024 TaskFlow. All rights reserved</p>
+            <div class="flex gap-6">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Help Center</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+      let taskInput = document.querySelector(".taskInput");
+      let addBtn = document.querySelector(".addBtn");
+       
+      let todoContena = document.querySelector(".todoContena");
+      addBtn.addEventListener("click", ()=> {
+        let taskText = taskInput.value;
+       
+        if (taskText === "") {
+            alert("please enter a task!");
+        } else {
+           let taskDiv = document.createElement("div");
+        taskDiv.textContent = taskInput.value;
+        let checkBox = document.createElement("input");
+        checkBox.type = "checkbox";
+          let taskP = document.createElement("p");
+          taskP.textContent = taskText;
+          let delBtn = document.createElement("button");
+          delBtn.textContent = "🗑️"
+           
+        taskDiv.textContent = taskInput.value;
+        todoContena.appendChild(taskDiv);
+        taskDiv.appendChild(checkBox);
+        taskDiv.appendChild(taskP);
+        taskDiv.appendChild(delBtn);
+        taskInput.value = ""
+        } 
+      })
+    </script>
+</body>
+
+</html>

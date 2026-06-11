@@ -1,0 +1,12 @@
+node_modules
+
+.vscode/*
+!.vscode/settings.json
+.idea
+.Ds_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
